@@ -1,4 +1,4 @@
-i18n_title: ibridge.reporttitle
+i18n_title: ibridge.clienttab
 not_null_column: model_identifier
 table:
   - column: machine.computer_name

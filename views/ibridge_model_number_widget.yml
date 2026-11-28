@@ -2,6 +2,7 @@ type: scrollbox
 widget_id: ibridge-model-number-widget
 api_url: /module/ibridge/get_scroll_widget/model_number
 i18n_title: ibridge.model_number
+i18n_tooltip: ibridge.tooltips.model_number
 icon: fa-laptop
 listing_link: /show/listing/ibridge/ibridge
 search_key: model_number

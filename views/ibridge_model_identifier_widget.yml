@@ -2,6 +2,7 @@ type: scrollbox
 widget_id: ibridge-model-identifier-widget
 api_url: /module/ibridge/get_scroll_widget/model_identifier
 i18n_title: ibridge.widget_model_identifier
+i18n_tooltip: ibridge.tooltips.model_identifier
 icon: fa-lightbulb-o
 listing_link: /show/listing/ibridge/ibridge
 search_key: model_identifier
