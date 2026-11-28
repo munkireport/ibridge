@@ -1,4 +1,3 @@
-icon: fa-bridge
 client_tabs:
     ibridge-tab:
         view: ibridge_tab

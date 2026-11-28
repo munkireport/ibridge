@@ -1,16 +1,6 @@
 <div id="ibridge-tab"></div>
 
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/ibridge/ibridge" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<div id="report_btn" style="font-size: large; float: right;">
-    <a href="/show/report/ibridge/ibridge_report" title="Report">
-        <i class="btn btn-default tab-btn fa fa-bar-chart-o"></i>
-    </a>
-</div>
-<h2><i class="fa fa-bridge"></i> <span data-i18n="ibridge.clienttab"></span></h2>
+<h2 data-i18n="ibridge.clienttab"></h2>
 
 <script>
     // Prefer Summary's definition (machine_detail_widget1 / machine_detail.js).
