@@ -25,44 +25,6 @@ class Ibridge_controller extends Module_controller
         echo "You've loaded the ibridge module!";
     }
 
-    /**
-     * Columns allowed for get_scroll_widget (identifier spliced into SQL).
-     *
-     * @return array
-     */
-    private function scroll_widget_allowed_columns()
-    {
-        return [
-            'model_name',
-            'model_identifier',
-            'model_number',
-            'hardware_model',
-            'marketing_name',
-            'ibridge_version',
-            'build',
-            'os_version',
-            'region_info',
-            'device_color',
-            'board_id',
-        ];
-    }
-
-    /**
-     * Sanitize and allowlist a scroll-widget column name.
-     *
-     * @param string $column
-     * @return string|null
-     */
-    private function sanitize_scroll_widget_column($column)
-    {
-        $column = preg_replace('/[^A-Za-z0-9_]+/', '', (string) $column);
-        if ($column === '' || ! in_array($column, $this->scroll_widget_allowed_columns(), true)) {
-            return null;
-        }
-
-        return $column;
-    }
-
      /**
      * Get data for scroll widget
      *
@@ -71,18 +33,15 @@ class Ibridge_controller extends Module_controller
      **/
     public function get_scroll_widget($column)
     {
-        $column = $this->sanitize_scroll_widget_column($column);
-        if ($column === null) {
-            jsonView([]);
-            return;
-        }
+        // Remove non-column name characters
+        $column = preg_replace("/[^A-Za-z0-9_\-]/", '', $column);
 
-        $sql = "SELECT COUNT(CASE WHEN `".$column."` <> '' AND `".$column."` IS NOT NULL THEN 1 END) AS count, `".$column."` 
+        $sql = "SELECT COUNT(CASE WHEN ".$column." <> '' AND ".$column." IS NOT NULL THEN 1 END) AS count, ".$column." 
                 FROM ibridge
                 LEFT JOIN reportdata USING (serial_number)
                 ".get_machine_group_filter()."
-                AND `".$column."` <> '' AND `".$column."` IS NOT NULL 
-                GROUP BY `".$column."`
+                AND ".$column." <> '' AND ".$column." IS NOT NULL 
+                GROUP BY ".$column."
                 ORDER BY count DESC";
 
         $queryobj = new Ibridge_model;

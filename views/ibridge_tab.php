@@ -21,7 +21,6 @@
             'Purple': '#B8B2CE',
             'Blue': '#ABBFD8',
             'Green': '#A6C2AE',
-            'Red': '#F3B5C4',
             'Sky Blue': '#c8d8e0',
             'Pink': '#F3B5C4'
         };
