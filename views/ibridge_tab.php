@@ -3,11 +3,10 @@
 <h2 data-i18n="ibridge.clienttab"></h2>
 
 <script>
-    // Prefer Summary's definition (machine_detail_widget1 / machine_detail.js).
-    // Keep a fallback if this tab loads first somehow.
+    // Optional swatch helper for the iBridge tab color row.
     window.createDeviceColorCircle = window.createDeviceColorCircle || function(deviceColor) {
         if (!deviceColor) return '';
-        
+
         // Map device colors to CSS colors
         var colorMap = {
             'Space Gray': '#7d7e80',
@@ -24,7 +23,7 @@
             'Sky Blue': '#c8d8e0',
             'Pink': '#F3B5C4'
         };
-        
+
         // Only mapped names — never interpolate raw client color into CSS.
         var cssColor = colorMap[deviceColor] || '#999999';
         var safeTitle = String(deviceColor)
@@ -33,19 +32,9 @@
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;');
 
-        // Create and return the color circle HTML
         return '<span title="Device Color: ' + safeTitle + '" style="display:inline-block; width:12px; height:12px; background-color:' +
             cssColor + '; border:1px solid #999; margin-left:5px; vertical-align:middle; border-radius:50%;"></span>';
     };
-
-    // Function to apply the color circle to the machine description
-    function applyColorCircleToMachineDesc(deviceColor) {
-        if (!deviceColor) return;
-        
-        // console.log('Triggering device_color_detected event with color:', deviceColor);
-        // Instead of directly manipulating DOM, trigger an event with the device color
-        $(document).trigger('device_color_detected', deviceColor);
-    }
 
     $(document).on('appReady', function() {
         var esc = function(s) {
@@ -64,28 +53,7 @@
                     .append($('<h4>')
                         .append($('<i>').addClass('fa fa-link'))
                         .append(document.createTextNode(' ' + i18n.t('ibridge.noibridge'))));
-                // Store ibridge data globally for other modules to use
-                window.ibridge_data = [];
-                // Trigger event to notify other modules that ibridge data is ready
-                $(document).trigger('ibridge_data_ready');
             } else {
-                // Store ibridge data globally for other modules to use
-                window.ibridge_data = data;
-
-                // Notify listeners as soon as data is ready (before rendering this tab).
-                $(document).trigger('ibridge_data_ready');
-
-                // Emit color event once per payload, independent of row rendering.
-                var firstDeviceColor = null;
-                $.each(data, function(i, d) {
-                    if (!firstDeviceColor && d && d.device_color) {
-                        firstDeviceColor = d.device_color;
-                    }
-                });
-                if (firstDeviceColor) {
-                    applyColorCircleToMachineDesc(firstDeviceColor);
-                }
-                
                 var skipThese = ['id', 'serial_number'];
                 $.each(data, function(i, d) {
                     // Generate rows from data
@@ -104,10 +72,30 @@
                             } else if ((prop == 'apple_internal') && d[prop] == 0) {
                                 rows = rows + '<tr><th>' + esc(i18n.t('ibridge.' + prop)) + '</th><td>' + esc(i18n.t('no')) + '</td></tr>';
                             } else if ((prop == 'device_color') && d[prop] !== "") {
-                                // Use the global function to create the color circle
+                                // Color name + swatch in this tab
                                 var colorCircle = window.createDeviceColorCircle(d[prop]);
-                                
                                 rows = rows + '<tr><th>' + esc(i18n.t('ibridge.' + prop)) + '</th><td>' + esc(d[prop]) + colorCircle + '</td></tr>';
+
+                                // Tip behavior: this module owns the Find My color image swap.
+                                var machine_desc = $(".machine-machine_desc").text().split(' (')[0].replaceAll(' ', '');
+                                var machine_model = $(".machine-machine_model").text();
+                                var color_url = d[prop].replaceAll(' ', '').toLowerCase();
+
+                                // 13" 2022 Macbook Air Starlight color doesn't work :(
+                                if (color_url == "starlight" && machine_model == "Mac14,2") {
+                                    color_url = "silver";
+                                }
+
+                                // Find My art uses "red" for Apple's Pink enclosure name
+                                if (color_url == "pink") {
+                                    color_url = "red";
+                                }
+
+                                // Exclude some Macs because they only have one color or the iBridge doesn't properly report the color
+                                if (machine_desc !== "MacPro" && machine_desc !== "Macmini" && machine_desc !== "MacStudio" && machine_desc !== "iMacPro" && machine_model !== "iMac20,1" && machine_model !== "iMac20,2") {
+                                    $('#apple_hardware_icon')
+                                        .attr('src', "https://statici.icloud.com/fmipmobile/deviceImages-9.0/"+machine_desc+"/"+machine_model+"-"+color_url+"/online-infobox__2x.png");
+                                }
                             } else {
                                 rows = rows + '<tr><th>' + esc(i18n.t('ibridge.' + prop)) + '</th><td>' + esc(d[prop]) + '</td></tr>';
                             }

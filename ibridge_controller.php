@@ -67,34 +67,4 @@ class Ibridge_controller extends Module_controller
         jsonView($queryobj->query($sql));
     }
 
-    /**
-     * Retrieve only device color in json format
-     *
-     * @param string $serial_number
-     * @return void
-     **/
-    public function get_device_color($serial_number = '')
-    {
-        // Remove non-serial number characters
-        $serial_number = preg_replace('/[^A-Za-z0-9_\-]/', '', $serial_number);
-
-        $sql = "SELECT device_color
-                    FROM ibridge
-                    WHERE serial_number = ?
-                    LIMIT 1";
-
-        $queryobj = new Ibridge_model();
-        $result = $queryobj->query($sql, [$serial_number]);
-        $device_color = '';
-
-        if (is_array($result) && isset($result[0])) {
-            if (is_object($result[0]) && isset($result[0]->device_color)) {
-                $device_color = (string) $result[0]->device_color;
-            } elseif (is_array($result[0]) && isset($result[0]['device_color'])) {
-                $device_color = (string) $result[0]['device_color'];
-            }
-        }
-
-        jsonView(['device_color' => $device_color]);
-    }
 } // END class Ibridge_controller
