@@ -42,7 +42,7 @@
         };
 
         // Set the tab badge to blank
-        $('#ibridge-cnt').html("");
+        $('#ibridge-cnt').text("");
 
         $.getJSON(appUrl + '/module/ibridge/get_data/' + serialNumber, function(data) {
             if (data.length == 0 || !data[0]['hardware_model']) {
@@ -63,8 +63,8 @@
                         if (skipThese.indexOf(prop) == -1) {
                             if (d[prop] == '' || d[prop] == null || prop == 'model_name') {
                                 // Do nothing for empty values to blank them
-                            } else if (prop == "marketing_name") {
-                                // Badge for T1/T2 (and other chip labels); always show Version row
+                            } else if (prop == "marketing_name" && (d[prop] == "T1" || d[prop] == "T2")) {
+                                // Badge for T1/T2 ; always show Version row
                                 $('#ibridge-cnt').text(d[prop]);
                                 rows = rows + '<tr><th>' + esc(i18n.t('ibridge.' + prop)) + '</th><td>' + esc(d[prop]) + '</td></tr>';
                             } else if ((prop == 'apple_internal') && d[prop] == 1) {
