@@ -7,3 +7,4 @@ listing_link: /show/listing/ibridge/ibridge
 search_key: device_color
 i18n_empty_result: no_data
 badge: count
+i18n_tooltip: ibridge.tooltips.device_color

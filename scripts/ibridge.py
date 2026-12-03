@@ -113,7 +113,7 @@ def get_remotectl_data():
                     elif device_color == "5":
                         out['device_color'] = "Blue"
                     elif device_color == "6":
-                        out['device_color'] = "Red"
+                        out['device_color'] = "Pink"
                     elif device_color == "7" and mac_model == "iMac": # iMac only
                         out['device_color'] = "Purple"
                     elif device_color == "7" and mac_model == "MacBook Air": # MacBook Air only
@@ -124,6 +124,8 @@ def get_remotectl_data():
                         out['device_color'] = "Starlight"
                     elif device_color == "9":
                         out['device_color'] = "Space Black"
+                    elif device_color == "11" and mac_model == "iMac": # iMac only
+                        out['device_color'] = "Blue"
                     elif device_color == "11" and mac_model == "MacBook Air": # MacBook Air only
                         out['device_color'] = "Sky Blue"
                     elif device_color == "12": # MacBook Neo only

@@ -8,18 +8,18 @@
  **/
 class Ibridge_controller extends Module_controller
 {
-    /*** Protect methods with auth! ****/
-    function __construct()
-    {
+	/*** Protect methods with auth! ****/
+	function __construct()
+	{
         // Store module path
         $this->module_path = dirname(__FILE__);
-    }
+	}
 
-    /**
-     * Default method
-     * @author tuxudo
-     *
-     **/
+	/**
+	 * Default method
+	 * @author tuxudo
+	 *
+	 **/
     function index()
     {
         echo "You've loaded the ibridge module!";
@@ -48,7 +48,7 @@ class Ibridge_controller extends Module_controller
         jsonView($queryobj->query($sql));
     }
 
-    /**
+	/**
      * Retrieve data in json format
      *
      **/
@@ -66,4 +66,5 @@ class Ibridge_controller extends Module_controller
         $queryobj = new Ibridge_model();
         jsonView($queryobj->query($sql));
     }
+
 } // END class Ibridge_controller

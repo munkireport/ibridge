@@ -1,7 +1,11 @@
-iBridge Module
+iBridge module
 ==============
 
-Details information about the iBridge in the Mac.
+Provides information about the Apple T1/T2 security chip (iBridge) in Macs and helps display a more accurate device image in the device Summary page.
+
+Data can be viewed under the iBridge tab on the client details page or using the iBridge list and report views.
+
+```
 
 Table Schema
 -----
